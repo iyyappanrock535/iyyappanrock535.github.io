@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import emailjs from '@emailjs/browser';
-import { Download, Mail, ArrowUpRight, Moon, Sun, ArrowRight } from 'lucide-react';
+import { Download, Mail, ArrowUpRight, Linkedin, Moon, Sun, ArrowRight } from 'lucide-react';
 import {
-  profile, featured, personal, coreStack, moreProjects, experience, skills, certifications, courses,
+  profile, hero, featured, personal, coreStack, moreProjects, experience, skills, certifications, courses,
   show, freelancerProfile, type Featured,
 } from '@/data/profile';
 import { ClubRegistrations, LoanLedger, AthleteBooking, ClubSchedule, LoanJourney, Storyboard } from './Mockups';
@@ -78,19 +78,25 @@ const Nav = ({ solidAlways = false }: { solidAlways?: boolean }) => {
 const Hero = () => (
   <section id="top" className="hero">
     <div className="wrap hero-grid">
-      <div>
-        <p className="hero-name">{profile.title} at Communiti</p>
-        <h1 className="h-display">{profile.headline}</h1>
-        <p className="hero-intro">{profile.intro}</p>
+      <div className="hero-main">
+        <p className="hero-status"><span className="hero-dot" aria-hidden="true" />{hero.status}</p>
+        <h1 className="hero-h1">
+          <span className="hero-n">{profile.name}</span>
+          <span className="hero-role">{profile.title}</span>
+        </h1>
+        <p className="hero-scope">{hero.scope}</p>
+        <ul className="hero-skills" aria-label="Core skills">
+          {hero.primary.map((s) => <li key={s} className="main">{s}</li>)}
+          {hero.secondary.map((s) => <li key={s}>{s}</li>)}
+        </ul>
         <div className="hero-cta">
           <a href={profile.resume} download className="btn btn-solid"><Download size={18} aria-hidden="true" /> Download resume</a>
           <a href={`mailto:${profile.email}`} className="btn btn-ghost-dark"><Mail size={18} aria-hidden="true" /> Email me</a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer" className="btn btn-ghost-dark hero-in" aria-label="LinkedIn profile"><Linkedin size={18} aria-hidden="true" /></a>
         </div>
-        <div className="hero-meta">
-          <span><strong>7+ years</strong> in production</span>
-          <span><strong>Remote</strong> with a Canadian team since 2022</span>
-          <span><strong>React · React Native · Node.js</strong></span>
-        </div>
+        <dl className="hero-facts">
+          {hero.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
       </div>
       <div className="frags-wrap">
         <div className="frags" aria-label="Illustrative views of products I build">
@@ -107,7 +113,7 @@ const Hero = () => (
 const CoreStack = () => (
   <section className="core" aria-labelledby="core-h">
     <div className="wrap">
-      <h2 id="core-h" className="core-h">Core stack</h2>
+      <h2 id="core-h" className="core-h">Where I use my core stack</h2>
       <ul className="core-grid">
         {coreStack.map((c) => (
           <li key={c.name}>

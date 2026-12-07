@@ -23,6 +23,23 @@ export const profile = {
 };
 
 /*
+ * Hero: what a recruiter should know from the first screen alone.
+ * Keep `heroSkills` to the 8 skills you most want to be hired for.
+ */
+export const hero = {
+  status: 'Open to remote roles · Chennai, India (IST)',
+  scope:
+    'I build web and mobile products end to end: React and React Native frontends, Node.js APIs, PostgreSQL databases and AWS deployment. Remote with a Canadian sports-tech company since 2022, plus fintech and AI projects.',
+  primary: ['React.js', 'React Native', 'Node.js'],
+  secondary: ['Next.js', 'TypeScript', 'PostgreSQL', 'AWS', 'Generative AI'],
+  facts: [
+    ['7+ years', 'building production apps'],
+    ['Senior', 'promoted at Communiti, 2025'],
+    ['Web + mobile', 'one engineer, both platforms'],
+  ] as [string, string][],
+};
+
+/*
  * Remote working details. `hoursIST` is the window you are available,
  * in 24-hour IST (13 = 1:00 PM, 23.5 = 11:30 PM). Leave `noticePeriod`
  * empty to hide it.

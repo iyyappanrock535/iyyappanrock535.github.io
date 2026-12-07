@@ -105,14 +105,37 @@ body { background: var(--ink); }
   mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
   pointer-events: none;
 }
-.hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+.hero-grid { position: relative; display: grid; grid-template-columns: 1.15fr 0.95fr; gap: 48px; align-items: center; }
 @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; gap: 48px; } }
-.hero-name { font-size: 17px; color: #a9c4e8; margin-bottom: 18px; }
-.hero h1 { font-size: clamp(36px, 4.4vw, 56px); max-width: 17ch; }
-.hero-intro { margin-top: 24px; color: #d3dceb; max-width: 54ch; }
-.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.hero-meta { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 36px; padding-bottom: 80px; font-size: 14px; color: #a9c4e8; }
-.hero-meta strong { color: #fff; font-weight: 600; }
+/* Hero: role, scope, core skills, contact, quick facts: all in the first screen */
+.hero-main { padding-bottom: 72px; }
+.hero-status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: #d3dceb; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 999px; padding: 6px 14px 6px 12px; }
+.hero-dot { width: 8px; height: 8px; border-radius: 50%; background: #4cc38a; box-shadow: 0 0 0 3px rgba(76,195,138,.25); }
+.hero-h1 { margin-top: 22px; display: grid; gap: 6px; }
+.hero-n { font-family: var(--display); font-weight: 700; font-size: clamp(36px, 4.3vw, 54px); line-height: 1.04; letter-spacing: -0.025em; color: #fff; }
+.hero-role { font-family: var(--display); font-weight: 600; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.15; letter-spacing: -0.01em; color: #8fbcef; }
+.hero-scope { margin-top: 20px; color: #d3dceb; max-width: 56ch; font-size: 17.5px; line-height: 1.6; }
+.hero-skills { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px; max-width: 600px; }
+.hero-skills li { font-size: 14.5px; font-weight: 500; padding: 6px 12px; border-radius: 8px; color: #d3dceb; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.16); }
+.hero-skills li.main { color: #fff; background: rgba(31,111,197,.35); border-color: #3b8ce8; font-weight: 600; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.hero-in { padding-left: 14px; padding-right: 14px; }
+.hero-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 32px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); max-width: 600px; }
+.hero-facts dt { font-family: var(--display); font-weight: 700; font-size: 20px; color: #fff; line-height: 1.2; }
+.hero-facts dd { font-size: 13.5px; color: #a9c4e8; line-height: 1.4; margin-top: 2px; }
+@media (max-width: 960px) { .frags-wrap { display: none; } .hero-main { padding-bottom: 56px; } }
+@media (max-width: 640px) {
+  .hero { padding-top: 92px; }
+  .hero-h1 { margin-top: 16px; }
+  .hero-scope { font-size: 16px; margin-top: 14px; }
+  .hero-skills { margin-top: 16px; gap: 6px; }
+  .hero-skills li { font-size: 13.5px; padding: 5px 10px; }
+  .hero-cta { margin-top: 20px; gap: 10px; }
+  .hero-cta .btn { padding: 11px 13px; font-size: 14.5px; }
+  .hero-facts { margin-top: 22px; padding-top: 16px; gap: 10px; }
+  .hero-facts dt { font-size: 17px; }
+  .hero-facts dd { font-size: 12.5px; }
+}
 
 /* Product fragments in hero */
 .frags-wrap { margin-bottom: 72px; }
