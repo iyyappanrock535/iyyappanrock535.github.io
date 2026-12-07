@@ -14,7 +14,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/iyyappan-sivakumar-624242168/',
   github: 'https://github.com/iyyappanrock535',
   whatsapp: 'https://wa.me/917010053680',
-  resume: '/Iyyappan-Sivakumar-Resume.pdf',
+  resume: '/Iyyappan-Sivakumar-Resume.pdf?v=2026-12-07',
   headline: 'I build the software sports clubs and lenders run their business on.',
   intro:
     'Communiti is a Canadian sports-management company; I have worked there remotely from Chennai since 2022. Seven years shipping web and mobile products with React, React Native and Node.js, from database design to production.',
