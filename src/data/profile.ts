@@ -29,13 +29,13 @@ export const profile = {
 export const hero = {
   status: 'Open to remote roles · Chennai, India (IST)',
   scope:
-    'I build web and mobile products end to end: React and React Native frontends, Node.js APIs, PostgreSQL databases and AWS deployment. Remote with a Canadian sports-tech company since 2022, plus fintech and AI projects.',
+    'I own products end to end: the React and React Native apps, the Node.js backends and PostgreSQL databases behind them, and the AWS deployments they run on. Remote with a Canadian sports-tech company since 2022, plus fintech and AI projects.',
   primary: ['React.js', 'React Native', 'Node.js'],
-  secondary: ['Next.js', 'TypeScript', 'PostgreSQL', 'AWS', 'Generative AI'],
+  secondary: ['Next.js', 'TypeScript', 'PostgreSQL', 'AWS deployment', 'CI/CD', 'Generative AI'],
   facts: [
     ['7+ years', 'building production apps'],
     ['Senior', 'promoted at Communiti, 2025'],
-    ['Web + mobile', 'one engineer, both platforms'],
+    ['Remote since 2022', 'with a Canadian product team'],
   ] as [string, string][],
 };
 
@@ -212,13 +212,14 @@ export const coreStack: { name: string; proof: string; href: string }[] = [
 ];
 
 export const skills: [string, string][] = [
-  ['Frontend', 'React.js, Next.js, Vite, TypeScript, JavaScript, Apollo Client, Three.js, Tailwind CSS, HTML, CSS'],
+  ['Frontend', 'React.js, Next.js, Vite, TypeScript, JavaScript, Redux Toolkit, Redux Thunk, Apollo Client, Three.js, Tailwind CSS, HTML, CSS'],
   ['Mobile', 'React Native, Expo, App Store and Google Play releases, push notifications, deep linking, offline sync'],
   ['Backend and APIs', 'Node.js, Express.js, Sails.js, Python, FastAPI, Flask, GraphQL, REST, WebSockets, Redis job queues, cron jobs'],
   ['Databases', 'PostgreSQL, relational data modelling, Firebase, Redis'],
-  ['Cloud and DevOps', 'AWS (EC2, S3, RDS, Lambda), Docker, GitHub Actions, Fastlane, FFmpeg, Git'],
+  ['Cloud and DevOps', 'AWS (EC2, S3, RDS, Lambda), GitHub Actions CI/CD, PM2, Nginx, Docker, Fastlane, FFmpeg, Git'],
   ['AI and automation', 'Generative AI, LLMs, Ollama, Gemini, FLUX.2, LTX-2.3, prompt engineering, RAG, LangChain, Hugging Face, AI-driven test automation, AI-assisted UI design'],
-  ['Security and payments', 'OAuth 2.0, JWT, Firebase Auth, RBAC, audit logging, Stripe, eNACH'],
+  ['Security', 'OAuth 2.0, Passport, JWT, Express sessions in Redis, Firebase Auth, RBAC, audit logging'],
+  ['Payments and messaging', 'Stripe, eNACH, Twilio (SMS), SendGrid (email)'],
   ['Testing', 'Jest, React Testing Library, Detox, Postman'],
 ];
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import emailjs from '@emailjs/browser';
-import { Download, Mail, ArrowUpRight, Linkedin, Moon, Sun, ArrowRight } from 'lucide-react';
+import { Download, Mail, ArrowUpRight, Linkedin, Menu, X, ChevronDown, Moon, Sun, ArrowRight } from 'lucide-react';
 import {
   profile, hero, featured, personal, coreStack, moreProjects, experience, skills, certifications, courses,
   show, freelancerProfile, type Featured,
@@ -14,8 +14,8 @@ import HowIBuild from './how/HowIBuildSection';
 /* ───────── Nav ───────── */
 const links = [
   ['#work', 'Work'],
-  ['#how', 'How I build'],
   ['#experience', 'Experience'],
+  ['#how', 'How I build'],
   ['#skills', 'Skills'],
   ['#certifications', 'Certifications'],
   ['#contact', 'Contact'],
@@ -48,6 +48,13 @@ const useTheme = () => {
 const Nav = ({ solidAlways = false }: { solidAlways?: boolean }) => {
   const { theme, toggle } = useTheme();
   const [solid, setSolid] = useState(solidAlways);
+  const [menu, setMenu] = useState(false);
+  useEffect(() => {
+    if (!menu) return;
+    const close = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenu(false); };
+    window.addEventListener('keydown', close);
+    return () => window.removeEventListener('keydown', close);
+  }, [menu]);
   useEffect(() => {
     const on = () => setSolid(solidAlways || window.scrollY > 40);
     on();
@@ -55,7 +62,7 @@ const Nav = ({ solidAlways = false }: { solidAlways?: boolean }) => {
     return () => window.removeEventListener('scroll', on);
   }, [solidAlways]);
   return (
-    <header className={`nav ${solid ? 'solid' : ''}`}>
+    <header className={`nav ${solid || menu ? 'solid' : ''}`}>
       <div className="wrap nav-inner">
         <a href="#top" className="nav-name">{profile.name}</a>
         <nav className="nav-links" aria-label="Sections">
@@ -65,11 +72,42 @@ const Nav = ({ solidAlways = false }: { solidAlways?: boolean }) => {
           <button type="button" className="theme-btn" onClick={toggle} aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}>
             {theme === 'dark' ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
           </button>
-          <a href={profile.resume} download className={`btn ${solid ? 'btn-solid' : 'btn-ghost-dark'}`} style={{ padding: '10px 14px', fontSize: 14 }}>
+          <a href={profile.resume} download className={`btn nav-resume ${solid || menu ? 'btn-solid' : 'btn-ghost-dark'}`} style={{ padding: '10px 14px', fontSize: 14 }}>
             <Download size={16} aria-hidden="true" /> Resume
           </a>
+          <button
+            type="button"
+            className="theme-btn menu-btn"
+            aria-expanded={menu}
+            aria-controls="mobile-menu"
+            aria-label={menu ? 'Close menu' : 'Open menu'}
+            onClick={() => setMenu(!menu)}
+          >
+            {menu ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+          </button>
         </div>
       </div>
+      {menu && (
+        <nav id="mobile-menu" className="mobile-menu" aria-label="Sections">
+          {links.map(([href, label]) => (
+            <a
+              key={href}
+              href={href}
+              onClick={(e) => {
+                e.preventDefault();
+                setMenu(false);
+                history.replaceState(null, '', href);
+                requestAnimationFrame(() => document.querySelector(href)?.scrollIntoView());
+              }}
+            >
+              {label}
+            </a>
+          ))}
+          <a href={profile.resume} download className="btn btn-solid" onClick={() => setMenu(false)}>
+            <Download size={16} aria-hidden="true" /> Download resume
+          </a>
+        </nav>
+      )}
     </header>
   );
 };
@@ -105,25 +143,6 @@ const Hero = () => (
         </div>
         <p className="frag-caption">Illustrative views with sample data</p>
       </div>
-    </div>
-  </section>
-);
-
-/* ───────── Core stack ───────── */
-const CoreStack = () => (
-  <section className="core" aria-labelledby="core-h">
-    <div className="wrap">
-      <h2 id="core-h" className="core-h">Where I use my core stack</h2>
-      <ul className="core-grid">
-        {coreStack.map((c) => (
-          <li key={c.name}>
-            <a href={c.href} className="core-item">
-              <b>{c.name}</b>
-              <span>{c.proof}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
     </div>
   </section>
 );
@@ -186,25 +205,35 @@ const Work = () => (
 );
 
 /* ───────── More projects ───────── */
-const More = () => (
-  <section id="more" className="sec">
-    <div className="wrap">
-      <div className="sec-head">
-        <h2 className="h-section">Earlier projects</h2>
-        <p className="lede">Mobile and web apps across fintech, healthcare, retail and real-time products.</p>
+const More = () => {
+  const [all, setAll] = useState(false);
+  const shown = all ? moreProjects : moreProjects.slice(0, 4);
+  return (
+    <section id="more" className="sec">
+      <div className="wrap">
+        <div className="sec-head">
+          <h2 className="h-section">Earlier projects</h2>
+          <p className="lede">Web, mobile and backend work across fintech, healthcare, retail and real-time products.</p>
+        </div>
+        <div className="more" id="more-list">
+          {shown.map((m) => (
+            <div className="more-item" key={m.name}>
+              <h4>{m.name} <span>{m.domain}</span></h4>
+              <p>{m.line}</p>
+              <small>{m.stack}</small>
+            </div>
+          ))}
+        </div>
+        {moreProjects.length > 4 && (
+          <button type="button" className="btn btn-ghost more-btn" aria-expanded={all} aria-controls="more-list" onClick={() => setAll(!all)}>
+            {all ? 'Show fewer' : `Show ${moreProjects.length - 4} more`}
+            <ChevronDown size={16} aria-hidden="true" style={{ transform: all ? 'rotate(180deg)' : 'none' }} />
+          </button>
+        )}
       </div>
-      <div className="more">
-        {moreProjects.map((m) => (
-          <div className="more-item" key={m.name}>
-            <h4>{m.name} <span>{m.domain}</span></h4>
-            <p>{m.line}</p>
-            <small>{m.stack}</small>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 /* ───────── Experience ───────── */
 const Experience = () => (
@@ -234,7 +263,21 @@ const Experience = () => (
 const Skills = () => (
   <section id="skills" className="sec">
     <div className="wrap">
-      <div className="sec-head"><h2 className="h-section">Skills</h2></div>
+      <div className="sec-head">
+        <h2 className="h-section">Skills</h2>
+        <p className="lede">The core stack I'm hired for, with where I use each one, then the full toolkit.</p>
+      </div>
+      <ul className="core-grid">
+        {coreStack.map((c) => (
+          <li key={c.name}>
+            <a href={c.href} className="core-item">
+              <b>{c.name}</b>
+              <span>{c.proof}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <h3 className="toolkit-h">Full toolkit</h3>
       <dl className="skills">
         {skills.map(([k, v]) => (
           <div className="skill-row" key={k}><dt>{k}</dt><dd>{v}</dd></div>
@@ -395,14 +438,13 @@ const Site = () => {
       ) : (
         <main>
           <Hero />
-          <CoreStack />
           <Work />
-          <HowIBuild />
           <Experience />
+          <HowIBuild />
           {show.timezones && <Remote />}
-          {show.moreProjects && <More />}
           <Skills />
           <Certs />
+          {show.moreProjects && <More />}
           {show.testimonials && <TestimonialsSection />}
           <Contact />
         </main>
