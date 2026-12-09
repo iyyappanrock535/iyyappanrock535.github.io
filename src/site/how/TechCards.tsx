@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
   Code2, Copy, Check, Table2, Rocket, GitBranch, Workflow, Server, Network, Globe, Link2,
-  CreditCard, Mail, MessageSquare, HardDrive, CircleCheck,
+  CreditCard, Mail, MessageSquare, HardDrive, CircleCheck, Container, Ship, Landmark, Bell,
 } from 'lucide-react';
 import { focus } from './data';
 
@@ -86,17 +86,17 @@ export const DatabaseSchemaCard = () => (
         </div>
       ))}
     </div>
-    <p className="tc-note">Simplified example, not a production schema. PostgreSQL with transactions and indexes.</p>
+    <p className="tc-note">Simplified example, not a production schema. PostgreSQL with indexing and query-plan tuning.</p>
   </article>
 );
 
 /* ───── Deployment workflow ───── */
 const deploySteps = [
-  { t: 'GitHub', d: 'Code pushed to main', icon: <GitBranch size={18} /> },
-  { t: 'GitHub Actions', d: 'Install, test and build', icon: <Workflow size={18} /> },
-  { t: 'AWS EC2', d: 'Runs the application', icon: <Server size={18} /> },
-  { t: 'Nginx + PM2', d: 'Reverse proxy and process manager', icon: <Network size={18} /> },
-  { t: 'Live app', d: 'Served over HTTPS', icon: <Globe size={18} /> },
+  { t: 'GitHub', d: 'Code pushed to the repository', icon: <GitBranch size={18} /> },
+  { t: 'GitHub Actions / Jenkins', d: 'Automated build, test and release', icon: <Workflow size={18} /> },
+  { t: 'Docker', d: 'Services packaged as containers', icon: <Container size={18} /> },
+  { t: 'Kubernetes on AWS', d: 'Containers deployed and managed', icon: <Ship size={18} /> },
+  { t: 'Live app', d: 'Production support and monitoring', icon: <Globe size={18} /> },
 ];
 
 export const DeploymentWorkflowCard = () => (
@@ -119,9 +119,9 @@ export const DeploymentWorkflowCard = () => (
 /* ───── Integrations and focus ───── */
 const integrations = [
   { t: 'Stripe', d: 'Payments', icon: <CreditCard size={20} /> },
-  { t: 'SendGrid', d: 'Email', icon: <Mail size={20} /> },
-  { t: 'Twilio', d: 'SMS', icon: <MessageSquare size={20} /> },
+  { t: 'eNACH', d: 'Loan mandates', icon: <Landmark size={20} /> },
   { t: 'S3', d: 'Files', icon: <HardDrive size={20} /> },
+  { t: 'Push', d: 'Notifications', icon: <Bell size={20} /> },
 ];
 
 export const IntegrationCard = () => (

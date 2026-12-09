@@ -11,9 +11,9 @@ const SectionHeader = () => (
       <p className="hw-eyebrow">How I build</p>
       <h2 id="hw-title" className="hw-title">From frontend to production</h2>
       <p className="hw-intro">
-        I build end-to-end web applications, connecting responsive React interfaces with secure Node.js middleware,
-        scalable Sails.js backend APIs, PostgreSQL databases and external integrations. Every layer works together
-        to deliver a fast, secure and reliable experience, from the first click to production.
+        I build and run end-to-end applications: React and React Native frontends, Node.js middleware, backend
+        services in Go, Python and Node.js, PostgreSQL and Redis, and the CI/CD, Docker and Kubernetes setup that
+        ships them to AWS.
       </p>
       <ul className="hw-values">
         <li className="hw-values-ico" aria-hidden="true"><ShieldCheck size={18} /></li>

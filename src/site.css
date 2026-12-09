@@ -122,7 +122,7 @@ body { background: var(--ink); }
 .hero-dot { width: 8px; height: 8px; border-radius: 50%; background: #4cc38a; box-shadow: 0 0 0 3px rgba(76,195,138,.25); }
 .hero-h1 { margin-top: 22px; display: grid; gap: 6px; }
 .hero-n { font-family: var(--display); font-weight: 700; font-size: clamp(36px, 4.3vw, 54px); line-height: 1.04; letter-spacing: -0.025em; color: #fff; }
-.hero-role { font-family: var(--display); font-weight: 600; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.15; letter-spacing: -0.01em; color: #8fbcef; }
+.hero-role { font-family: var(--display); font-weight: 600; font-size: clamp(19px, 2.1vw, 26px); line-height: 1.15; letter-spacing: -0.01em; color: #8fbcef; }
 .hero-scope { margin-top: 20px; color: #d3dceb; max-width: 56ch; font-size: 17.5px; line-height: 1.6; }
 .hero-skills { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px; max-width: 600px; }
 .hero-skills li { font-size: 14.5px; font-weight: 500; padding: 6px 12px; border-radius: 8px; color: #d3dceb; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.16); }
@@ -751,3 +751,37 @@ button.paybtn:disabled { opacity: .75; cursor: progress; }
 #skills .core-grid { margin-bottom: 40px; }
 .toolkit-h { font-family: var(--display); font-weight: 700; font-size: 20px; color: var(--pg-heading); margin-bottom: 8px; }
 .more-btn { margin-top: 24px; border: 1px solid var(--pg-line); cursor: pointer; font: inherit; font-weight: 600; font-size: 15px; }
+
+/* ═════════ About ═════════ */
+.about { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; align-items: start; }
+.about-body { display: grid; gap: 14px; max-width: 70ch; }
+.about-body p { font-size: 18px; line-height: 1.65; color: var(--pg-text); }
+.about-body p:first-child { font-size: 20px; color: var(--pg-heading); }
+@media (max-width: 760px) { .about { grid-template-columns: 1fr; gap: 16px; } .about-body p { font-size: 16.5px; } .about-body p:first-child { font-size: 18px; } }
+
+/* ═════════ Personal projects ═════════ */
+.proj-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 760px) { .proj-grid { grid-template-columns: 1fr; } }
+.proj { display: flex; flex-direction: column; gap: 12px; padding: 24px; border: 1px solid var(--pg-line); border-radius: 16px; background: var(--pg-bg); min-width: 0; }
+.proj-top { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; }
+.proj-label { font-weight: 600; color: var(--pg-link); }
+.proj-when { color: var(--pg-muted); font-variant-numeric: tabular-nums; }
+.proj h3 { font-family: var(--display); font-weight: 700; font-size: 22px; line-height: 1.2; color: var(--pg-heading); }
+.proj > p { color: var(--pg-text); font-size: 15.5px; line-height: 1.6; }
+.proj-tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.proj-tags li { font-size: 12.5px; padding: 3px 9px; border-radius: 6px; background: var(--pg-tint); color: var(--pg-heading); }
+.proj-links { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; gap: 16px; }
+.proj-links a { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 15px; color: var(--pg-link) !important; text-decoration: none; min-height: 32px; }
+.proj-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.proj-next { border-style: dashed; background: var(--pg-tint); }
+.proj-next .proj-label { color: var(--pg-muted); }
+
+/* Hero location line and skip link */
+.hero-status svg { color: #8fbcef; }
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 14px; border-radius: 8px; background: #fff; color: #14213d !important; font-weight: 600; text-decoration: none; }
+.skip-link:focus { top: 12px; }
+
+.hero-role { display: grid; gap: 2px; }
+.role-part { white-space: nowrap; }
+.role-sub { color: #d3dceb; font-weight: 500; }
+.proj-next .proj-tags li { background: var(--pg-bg); }

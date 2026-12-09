@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import emailjs from '@emailjs/browser';
-import { Download, Mail, ArrowUpRight, Linkedin, Menu, X, ChevronDown, Moon, Sun, ArrowRight } from 'lucide-react';
+import { Download, Mail, ArrowUpRight, Linkedin, Github, Menu, X, ChevronDown, Moon, Sun, ArrowRight, MapPin } from 'lucide-react';
 import {
-  profile, hero, featured, personal, coreStack, moreProjects, experience, skills, certifications, courses,
+  profile, hero, about, featured, projects, coreStack, moreProjects, experience, skills, certifications, courses,
   show, freelancerProfile, type Featured,
 } from '@/data/profile';
 import { ClubRegistrations, LoanLedger, AthleteBooking, ClubSchedule, LoanJourney, Storyboard } from './Mockups';
@@ -13,11 +13,12 @@ import HowIBuild from './how/HowIBuildSection';
 
 /* ───────── Nav ───────── */
 const links = [
+  ['#about', 'About'],
   ['#work', 'Work'],
   ['#experience', 'Experience'],
+  ['#projects', 'Projects'],
   ['#how', 'How I build'],
   ['#skills', 'Skills'],
-  ['#certifications', 'Certifications'],
   ['#contact', 'Contact'],
 ];
 
@@ -117,12 +118,15 @@ const Hero = () => (
   <section id="top" className="hero">
     <div className="wrap hero-grid">
       <div className="hero-main">
-        <p className="hero-status"><span className="hero-dot" aria-hidden="true" />{hero.status}</p>
+        <p className="hero-status"><MapPin size={15} aria-hidden="true" />{hero.status}</p>
         <h1 className="hero-h1">
           <span className="hero-n">{profile.name}</span>
-          <span className="hero-role">{profile.title}</span>
+          <span className="hero-role">
+            <span className="role-part">{profile.title.split(' | ')[0]}</span>
+            <span className="role-part role-sub">{profile.title.split(' | ').slice(1).join(' | ')}</span>
+          </span>
         </h1>
-        <p className="hero-scope">{hero.scope}</p>
+        <p className="hero-scope">{hero.pitch}</p>
         <ul className="hero-skills" aria-label="Core skills">
           {hero.primary.map((s) => <li key={s} className="main">{s}</li>)}
           {hero.secondary.map((s) => <li key={s}>{s}</li>)}
@@ -130,7 +134,8 @@ const Hero = () => (
         <div className="hero-cta">
           <a href={profile.resume} download className="btn btn-solid"><Download size={18} aria-hidden="true" /> Download resume</a>
           <a href={`mailto:${profile.email}`} className="btn btn-ghost-dark"><Mail size={18} aria-hidden="true" /> Email me</a>
-          <a href={profile.linkedin} target="_blank" rel="noreferrer" className="btn btn-ghost-dark hero-in" aria-label="LinkedIn profile"><Linkedin size={18} aria-hidden="true" /></a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer" className="btn btn-ghost-dark hero-in" aria-label="LinkedIn profile (opens in a new tab)"><Linkedin size={18} aria-hidden="true" /></a>
+          <a href={profile.github} target="_blank" rel="noreferrer" className="btn btn-ghost-dark hero-in" aria-label="GitHub profile (opens in a new tab)"><Github size={18} aria-hidden="true" /></a>
         </div>
         <dl className="hero-facts">
           {hero.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
@@ -142,6 +147,18 @@ const Hero = () => (
           <LoanLedger className="frag-b" />
         </div>
         <p className="frag-caption">Illustrative views with sample data</p>
+      </div>
+    </div>
+  </section>
+);
+
+/* ───────── About ───────── */
+const About = () => (
+  <section id="about" className="sec">
+    <div className="wrap about">
+      <h2 className="h-section">About</h2>
+      <div className="about-body">
+        {about.map((p) => <p key={p}>{p}</p>)}
       </div>
     </div>
   </section>
@@ -173,11 +190,11 @@ const Work = () => (
   <section id="work" className="sec">
     <div className="wrap">
       <div className="sec-head">
-        <h2 className="h-section">Products I build and run</h2>
-        <p className="lede">Three production systems I work on end to end, from the database schema to the screens people use every day, and one AI platform I built on my own.</p>
+        <h2 className="h-section">Products I've built</h2>
+        <p className="lede">Production systems I've worked on end to end, from the database schema to the screens people use every day.</p>
       </div>
       <div className="work-list">
-        {[...featured, personal].map((p, i) => (
+        {featured.map((p, i) => (
           <article key={p.id} id={`work-${p.id}`} className={`work ${i % 2 ? 'flip' : ''}`}>
             <div>
               {!p.name.startsWith(p.company) && <p className="work-company">{p.company}</p>}
@@ -200,6 +217,40 @@ const Work = () => (
           </article>
         ))}
       </div>
+    </div>
+  </section>
+);
+
+/* ───────── Personal projects ───────── */
+const Projects = () => (
+  <section id="projects" className="sec">
+    <div className="wrap">
+      <div className="sec-head">
+        <h2 className="h-section">Personal projects</h2>
+        <p className="lede">AI, LLM and mobile projects I design and build on my own time.</p>
+      </div>
+      <ul className="proj-grid">
+        {projects.map((p) => (
+          <li key={p.name} className={`proj ${p.placeholder ? 'proj-next' : ''}`}>
+            <div className="proj-top">
+              <span className="proj-label">{p.placeholder ? 'Up next' : 'Personal Project'}</span>
+              <span className="proj-when">{p.when}</span>
+            </div>
+            <h3>{p.name}</h3>
+            <p>{p.description}</p>
+            <ul className="proj-tags" aria-label="Tech used">
+              {p.tags.map((t) => <li key={t}>{t}</li>)}
+            </ul>
+            {(p.github || p.demo || p.caseStudy) && (
+              <div className="proj-links">
+                {p.caseStudy && <a href={p.caseStudy}>Read the case study <ArrowRight size={15} aria-hidden="true" /></a>}
+                {p.github && <a href={p.github} target="_blank" rel="noreferrer">Code on GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>}
+                {p.demo && <a href={p.demo} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={15} aria-hidden="true" /></a>}
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 );
@@ -241,7 +292,7 @@ const Experience = () => (
     <div className="wrap">
       <div className="sec-head">
         <h2 className="h-section">Experience</h2>
-        <p className="lede">Promoted to Senior at Communiti in 2025 after three years on the team.</p>
+        <p className="lede">Promoted to Senior Full Stack Engineer at Communiti in October 2025.</p>
       </div>
       <ol className="tl" style={{ listStyle: 'none' }}>
         {experience.map((e) => (
@@ -265,7 +316,7 @@ const Skills = () => (
     <div className="wrap">
       <div className="sec-head">
         <h2 className="h-section">Skills</h2>
-        <p className="lede">The core stack I'm hired for, with where I use each one, then the full toolkit.</p>
+        <p className="lede">My core stack, with where I use each one, then the full toolkit.</p>
       </div>
       <ul className="core-grid">
         {coreStack.map((c) => (
@@ -297,22 +348,26 @@ const Certs = () => (
           <article className="cert" key={c.verify}>
             <div className="cert-top"><span>{c.issuer}</span><span>{c.date}</span></div>
             <h3>{c.name}</h3>
-            <p style={{ color: 'var(--ink)' }}>{c.kind}</p>
-            <p>{c.covers}</p>
-            <a href={c.verify} target="_blank" rel="noreferrer">Verify on Coursera</a>
+            <p style={{ color: 'var(--pg-text)' }}>{c.kind}</p>
+            {c.covers && <p>{c.covers}</p>}
+            <a href={c.verify} target="_blank" rel="noreferrer" aria-label={`Verify ${c.name} on Coursera (opens in a new tab)`}>Verify on Coursera</a>
           </article>
         ))}
       </div>
-      <h3 className="courses-head">Courses</h3>
-      <ul className="courses">
-        {courses.map((c) => (
-          <li key={c.verify}>
-            <span className="c-name">{c.name}</span>
-            <span className="c-meta">{c.issuer}, {c.date}</span>
-            <a href={c.verify} target="_blank" rel="noreferrer">View credential</a>
-          </li>
-        ))}
-      </ul>
+      {show.courses && (
+        <>
+          <h3 className="courses-head">Courses</h3>
+          <ul className="courses">
+            {courses.map((c) => (
+              <li key={c.verify}>
+                <span className="c-name">{c.name}</span>
+                <span className="c-meta">{c.issuer}, {c.date}</span>
+                <a href={c.verify} target="_blank" rel="noreferrer">View credential</a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </div>
   </section>
 );
@@ -351,7 +406,7 @@ const Contact = () => {
     ['Email', profile.email, `mailto:${profile.email}`],
     ['LinkedIn', 'iyyappan-sivakumar', profile.linkedin],
     ['GitHub', 'iyyappanrock535', profile.github],
-    ['WhatsApp', '+91 70100 53680', profile.whatsapp],
+    ['Phone / WhatsApp', profile.phone, profile.whatsapp],
   ];
   if (show.freelancerLink) contactLinks.push(['Freelancer', 'iyyappanrock0', freelancerProfile]);
 
@@ -359,7 +414,7 @@ const Contact = () => {
     <section id="contact" className="sec contact">
       <div className="wrap contact-grid">
         <div>
-          <h2 className="h-section">Let's talk about your team</h2>
+          <h2 className="h-section">Contact</h2>
           <p className="lede" style={{ marginTop: 16 }}>{profile.availability}</p>
           <div className="contact-links">
             {contactLinks.map(([label, value, href]) => (
@@ -431,15 +486,17 @@ const Site = () => {
 
   return (
     <div className="site">
-      <a href="#work" className="sr-only focus:not-sr-only">Skip to work</a>
+      <a href="#about" className="skip-link">Skip to content</a>
       <Nav solidAlways={caseOpen} />
       {caseOpen ? (
         <CaseStudy />
       ) : (
         <main>
           <Hero />
+          <About />
           <Work />
           <Experience />
+          <Projects />
           <HowIBuild />
           {show.timezones && <Remote />}
           <Skills />

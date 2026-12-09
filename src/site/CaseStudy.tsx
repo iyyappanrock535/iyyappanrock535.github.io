@@ -9,22 +9,19 @@ import { Storyboard } from './Mockups';
  */
 
 const pipeline: [string, string][] = [
-  ['Plan the episode', 'A scheduled job picks the next episode. The planner reads the series memory (characters, places, what happened last time) so the story continues.'],
-  ['Write the script', 'A local LLM through Ollama drafts the script and scene list. Gemini handles the heavier scene planning.'],
-  ['Generate visuals', 'FLUX.2 creates the key frame for each scene from the scene description and the series style.'],
-  ['Animate', 'LTX-2.3 turns key frames into short animated clips. Racing episodes use the Three.js renderer instead.'],
-  ['Narrate', 'Narration is generated in more than one language and timed to the scenes.'],
-  ['Assemble', 'FFmpeg joins clips, narration and music into the final video.'],
-  ['Check quality', 'Automated checks validate each scene and the finished file before it can move on.'],
-  ['Approve and publish', 'Nothing goes to YouTube until I approve it. Then the upload, title and description are handled automatically.'],
+  ['Write the script', 'Gemini and Qwen3 (running locally through Ollama) generate the story script and scenes.'],
+  ['Generate visuals', 'FLUX.2 Klein creates the images for each scene.'],
+  ['Animate', 'LTX-2.3 animates the scenes. Racing videos are rendered in 3D with Three.js.'],
+  ['Add voice', 'Sarvam is part of the model pipeline for the audio.'],
+  ['Assemble', 'FFmpeg assembles the clips and audio into the final video.'],
+  ['Check quality', 'Automated quality checks run before a video can move on.'],
+  ['Approve and publish', 'A person approves each video before it is published.'],
 ];
 
 const decisions: [string, string][] = [
-  ['A job queue between every step', 'Generation steps are slow and GPU-bound, and some fail. Running each step as a Redis-backed job means a failed scene can be retried on its own instead of restarting the whole episode, and the GPU never runs two heavy jobs at once.'],
-  ['Persistent episode memory', 'An episodic story falls apart if each episode is generated from scratch. The series memory is stored in PostgreSQL and fed into planning, so characters and plot stay consistent from one episode to the next.'],
-  ['Local models first', 'Running LLMs through Ollama keeps the cost of each episode low and lets the pipeline run unattended. A hosted model (Gemini) is used only where it clearly improves the result.'],
-  ['A human approval gate', 'Generated content can be wrong in ways automated checks miss. Automated quality validation catches broken files and scenes; a person approves before anything is published.'],
-  ['Verified 3D renders', 'For racing videos, the Three.js renderer drives the cars from scripted actions and moves the camera cinematically. Automated scene verification confirms each shot rendered as planned before it is assembled.'],
+  ['Queues between steps', 'Each generation step runs as a job on a Redis queue, so slow model work runs in the background and the steps stay independent.'],
+  ['Local models where they fit', 'Qwen3 runs locally through Ollama, alongside Gemini, so the pipeline mixes local and hosted models.'],
+  ['Quality checks and human approval', 'Automated checks catch problems first, and nothing is published until a person approves it.'],
 ];
 
 const Box = ({ title, items, tone = '' }: { title: string; items: string[]; tone?: string }) => (
@@ -43,12 +40,12 @@ const CaseStudy = () => {
 
         <header className="case-head">
           <p className="work-company">Case study · Personal project</p>
-          <h1 className="h-display case-title">Generating an animated series with an AI pipeline</h1>
+          <h1 className="h-display case-title">An AI pipeline for animated stories and 3D racing videos</h1>
           <p className="lede">{personal.summary}</p>
           <dl className="case-meta">
-            <div><dt>Role</dt><dd>Sole designer and engineer</dd></div>
+            <div><dt>Type</dt><dd>Personal project</dd></div>
             <div><dt>Output</dt><dd>Episodic animated stories and 3D racing videos</dd></div>
-            <div><dt>Publishing</dt><dd>YouTube, after manual approval</dd></div>
+            <div><dt>When</dt><dd>Aug 2026 – Oct 2026</dd></div>
           </dl>
         </header>
 
@@ -57,10 +54,10 @@ const CaseStudy = () => {
         <section className="case-sec">
           <h2 className="case-h2">The problem</h2>
           <p>
-            Making an animated episode by hand takes many separate jobs: writing, storyboarding, drawing, animating,
-            voicing, editing and uploading. Doing that on a regular schedule is not realistic for one person.
-            I wanted a system that runs the whole chain on its own, keeps the story consistent across episodes,
-            and still lets me decide what gets published.
+            Making an animated video by hand takes many separate jobs: writing, drawing, animating, voicing, editing
+            and publishing.
+            I built a pipeline that runs the chain from script generation through publishing, with quality checks
+            and my approval before anything goes out.
           </p>
         </section>
 
@@ -77,27 +74,27 @@ const CaseStudy = () => {
             <div className="arch-col">
               <span className="arch-label">Control</span>
               <Box title="Dashboard" items={['React', 'TypeScript']} />
-              <Box title="API and scheduler" items={['Node.js', 'cron']} />
-              <Box title="Data" items={['PostgreSQL', 'episode memory']} />
+              <Box title="API" items={['Node.js', 'TypeScript']} />
+              <Box title="Data" items={['PostgreSQL']} />
             </div>
             <div className="arch-arrow" aria-hidden="true" />
             <div className="arch-col">
               <span className="arch-label">Work</span>
-              <Box title="Job queue" items={['Redis', 'retries']} tone="hl" />
+              <Box title="Job queue" items={['Redis']} tone="hl" />
               <Box title="AI workers" items={['Python', 'FastAPI']} />
-              <Box title="Models" items={['Ollama', 'Gemini', 'FLUX.2', 'LTX-2.3']} />
-              <Box title="3D renderer" items={['Three.js', 'GPU']} />
+              <Box title="Models" items={['Gemini', 'Qwen3 via Ollama', 'Sarvam', 'FLUX.2 Klein', 'LTX-2.3']} />
+              <Box title="3D renderer" items={['Three.js']} />
             </div>
             <div className="arch-arrow" aria-hidden="true" />
             <div className="arch-col">
               <span className="arch-label">Delivery</span>
               <Box title="Assembly" items={['FFmpeg']} />
-              <Box title="Quality checks" items={['automated validation']} />
+              <Box title="Quality checks" items={['automated']} />
               <Box title="Approval" items={['manual review']} tone="hl" />
-              <Box title="Publishing" items={['YouTube']} />
+              <Box title="Publishing" items={['after approval']} />
             </div>
           </div>
-          <p className="case-note">Everything runs in Docker containers.</p>
+          <p className="case-note">Built with Docker.</p>
         </section>
 
         <section className="case-sec">

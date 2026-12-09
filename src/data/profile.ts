@@ -1,5 +1,6 @@
 /*
  * All portfolio content lives here. Edit this file to update the site.
+ * Every fact on the page comes from the resume (public/Iyyappan-Sivakumar-Resume.pdf).
  *
  * Screenshots: put image files in /public/work/<project-id>/ and list them
  * in that project's `screens` array, e.g. ['/work/club/dashboard.png'].
@@ -8,50 +9,50 @@
 
 export const profile = {
   name: 'Iyyappan Sivakumar',
-  title: 'Senior Full Stack Engineer',
-  location: 'Chennai, India (IST, UTC+5:30)',
+  title: 'Senior Full Stack Engineer | Golang | Cloud & DevOps',
+  location: 'Bengaluru, India',
   email: 'iyyappanrock535@gmail.com',
+  phone: '+91 70100 53680',
   linkedin: 'https://www.linkedin.com/in/iyyappan-sivakumar-624242168/',
   github: 'https://github.com/iyyappanrock535',
   whatsapp: 'https://wa.me/917010053680',
-  resume: '/Iyyappan-Sivakumar-Resume.pdf?v=2026-12-07',
-  headline: 'I build the software sports clubs and lenders run their business on.',
-  intro:
-    'Communiti is a Canadian sports-management company; I have worked there remotely from Chennai since 2022. Seven years shipping web and mobile products with React, React Native and Node.js, from database design to production.',
+  resume: '/Iyyappan-Sivakumar-Resume.pdf?v=2026-12-09',
   availability:
-    'Open to remote-first roles with product teams in the US, Europe, Singapore and Dubai. Comfortable overlapping with EST, CET and SGT working hours.',
+    'Open to Senior Full Stack, Golang and Cloud & DevOps roles. Based in Bengaluru, India.',
 };
 
 /*
  * Hero: what a recruiter should know from the first screen alone.
- * Keep `heroSkills` to the 8 skills you most want to be hired for.
  */
 export const hero = {
-  status: 'Open to remote roles · Chennai, India (IST)',
-  scope:
-    'I own products end to end: the React and React Native apps, the Node.js backends and PostgreSQL databases behind them, and the AWS deployments they run on. Remote with a Canadian sports-tech company since 2022, plus fintech and AI projects.',
-  primary: ['React.js', 'React Native', 'Node.js'],
-  secondary: ['Next.js', 'TypeScript', 'PostgreSQL', 'AWS deployment', 'CI/CD', 'Generative AI'],
+  status: 'Bengaluru, India · Open to new roles',
+  pitch:
+    '7+ years building production web and mobile platforms with React, React Native, Go, Python, Node.js and AWS.',
+  primary: ['Go (Golang)', 'React.js', 'React Native', 'Node.js'],
+  secondary: ['Python', 'AWS', 'Docker', 'Kubernetes', 'CI/CD', 'PostgreSQL'],
   facts: [
-    ['7+ years', 'building production apps'],
-    ['Senior', 'promoted at Communiti, 2025'],
-    ['Remote since 2022', 'with a Canadian product team'],
+    ['7+ years', 'production web and mobile'],
+    ['10K+ users', 'and 10K+ purchases on the platform'],
+    ['10-member team', 'leading full-stack delivery'],
   ] as [string, string][],
 };
 
+/* About: 3–4 short sentences from the resume summary. */
+export const about = [
+  'I’m a Senior Full Stack Engineer with 7+ years of experience building and supporting production web and mobile applications across sports management, fintech and education.',
+  'I build backend services and APIs in Go, Python and Node.js, and frontends with React.js and React Native, backed by PostgreSQL and Redis.',
+  'I also run the cloud and DevOps side: AWS infrastructure and virtual machines, Docker, Kubernetes and CI/CD pipelines with GitHub Actions and Jenkins, through to production support.',
+  'Outside work, I build AI and LLM projects with local models through Ollama.',
+];
+
 /*
- * Remote working details. `hoursIST` is the window you are available,
- * in 24-hour IST (13 = 1:00 PM, 23.5 = 11:30 PM). Leave `noticePeriod`
- * empty to hide it.
+ * Remote working details (section hidden; see `show.timezones`).
  */
 export const remote = {
   hoursIST: { start: 13, end: 23.5 },
   noticePeriod: '',
   facts: [
-    ['Remote since', 'October 2022, full time with a Canadian company'],
-    ['Employment', 'Through a global payroll provider (EOR); open to EOR or contractor setups'],
-    ['How I work', 'Async first: written documentation, PR reviews and daily stand-ups'],
-    ['Based in', 'Chennai, India (IST, UTC+5:30)'],
+    ['Based in', 'Bengaluru, India (IST, UTC+5:30)'],
   ] as [string, string][],
   cities: [
     { city: 'New York', tz: 'America/New_York' },
@@ -74,40 +75,40 @@ export type Featured = {
   caseStudy?: string;
 };
 
+/* Professional work */
 export const featured: Featured[] = [
   {
     id: 'club',
-    name: 'Communiti Club App',
+    name: 'Communiti Club',
     url: 'https://club.communiti.app/',
     urlLabel: 'club.communiti.app',
     company: 'Communiti',
     summary:
-      'The admin platform sports clubs, leagues, camps and coaches use to run programs: registration, scheduling, payments, orders and member messaging in one place. Part of a platform used by hundreds of sports organizations across Canada.',
+      'The web app sports clubs use to run programs, part of a sports-management platform serving 10K+ users and supporting 10K+ purchases.',
     built: [
-      'Program setup, online registration forms and question sets',
-      'Scheduling for programs, sessions, camps and leagues',
-      'Orders, Stripe payments and customer records with role-based access',
-      'Sails.js / Node.js APIs on a relational PostgreSQL schema',
-      'Cron jobs for recurring background work, and production deployments',
+      'Registration, scheduling, booking and order flows with React.js, Vite and Tailwind CSS',
+      'Backend services in Node.js, Sails.js and Express.js on PostgreSQL',
+      'Stripe payments with role-based access control and audit trails',
+      'Recurring background jobs with Redis and Node.js cron',
     ],
-    stack: ['React.js', 'Vite', 'Tailwind CSS', 'Sails.js', 'Node.js', 'PostgreSQL', 'Stripe'],
+    stack: ['React.js', 'Vite', 'Tailwind CSS', 'Node.js', 'Sails.js', 'PostgreSQL', 'Redis', 'Stripe'],
     screens: [],
   },
   {
     id: 'athlete',
-    name: 'Communiti Athlete App',
+    name: 'Communiti Athlete and Web Checkout',
     url: 'https://book.communiti.app/',
     urlLabel: 'book.communiti.app',
     company: 'Communiti',
     summary:
-      'The booking app athletes and parents use to find a program, register, book sessions and pay online. Built mobile-first on the same APIs and database as the Club App.',
+      'The athlete-facing booking and checkout products, on the web and as React Native apps for iOS and Android.',
     built: [
-      'Program discovery and registration flow',
-      'Session booking and online checkout',
-      'Mobile-first React interface shared with the club platform APIs',
-      'Builds and production releases alongside the Club App',
+      'Athlete web and Web Checkout booking and order flows',
+      'React Native apps shipped through the App Store and Google Play',
+      'WebSocket chat, push notifications, deep linking and calendar sync',
+      'Offline-first sync in the React Native app',
     ],
-    stack: ['React.js', 'Vite', 'Tailwind CSS', 'Sails.js', 'Node.js', 'PostgreSQL'],
+    stack: ['React.js', 'React Native', 'Expo', 'Node.js', 'WebSockets', 'PostgreSQL'],
     screens: [],
   },
   {
@@ -115,76 +116,106 @@ export const featured: Featured[] = [
     name: 'Thangam Capital loan management system',
     url: 'https://thangamcapital.com/',
     urlLabel: 'thangamcapital.com',
-    company: 'Thangam Capital (NBFC)',
+    company: 'NBFC client · built at StudioQ Web Solutions',
     summary:
-      'A full-stack loan management system for an NBFC that lends to micro-enterprises, women entrepreneurs and farmers across rural Tamil Nadu. It covers a loan from first application to final repayment.',
+      'A loan management system for an NBFC, covering a loan from onboarding to repayment.',
     built: [
-      'Applicant and co-applicant onboarding, and conversion of approved applicants into customers',
-      'Loan creation, disbursement and repayment schedules',
-      'Customer ledger and payment-due tracking',
-      'eNACH e-mandate registration for automatic EMI collection, plus non-eNACH collection',
-      'Loan-officer workflows with RBAC, JWT authentication and audit logs',
-      'Reporting dashboards with PDF report generation',
+      'Applicant and co-applicant onboarding',
+      'Disbursement, repayment schedules and customer ledgers',
+      'eNACH e-mandates for automated loan repayments',
+      'JWT, RBAC and audit logging, with PDF reports and dashboards',
     ],
-    stack: ['Next.js', 'Node.js', 'PostgreSQL', 'REST APIs', 'AWS', 'eNACH'],
+    stack: ['Next.js', 'Node.js', 'PostgreSQL', 'AWS', 'eNACH', 'JWT', 'RBAC'],
     screens: [],
   },
 ];
 
+/* Used by the AI video case study page */
 export const personal: Featured = {
   id: 'video',
   name: 'AI video generation and automation platform',
   company: 'Personal project',
   summary:
-    'A platform I designed and built that produces episodic animated stories and 3D racing videos with AI, from script to a YouTube upload that waits for my approval.',
-  built: [
-    'Local LLMs (Ollama) and Gemini for scriptwriting and scene planning',
-    'FLUX.2 for visuals and LTX-2.3 for animation, with multilingual narration',
-    'Automated scheduling and persistent episode memory, so stories continue across episodes',
-    'Redis-based job processing with quality validation before anything is published',
-    'Approval-based YouTube publishing workflow',
-    'GPU-accelerated Three.js racing renderer with action-driven animation, cinematic cameras and automated scene checks',
-  ],
-  stack: ['React.js', 'TypeScript', 'Node.js', 'Python', 'FastAPI', 'PostgreSQL', 'Redis', 'Ollama', 'Gemini', 'FLUX.2', 'LTX-2.3', 'Three.js', 'FFmpeg', 'Docker'],
+    'An automated pipeline for animated stories and 3D racing videos, from script generation through publishing, with quality checks and human approval.',
+  built: [],
+  stack: ['Python', 'FastAPI', 'Node.js', 'TypeScript', 'React', 'Redis', 'PostgreSQL', 'Ollama', 'Gemini', 'FFmpeg', 'Three.js', 'Docker'],
   screens: [],
   caseStudy: '#case-ai-video',
 };
 
-export const moreProjects = [
-  { name: 'NOQ Self-Checkout', domain: 'Retail', line: 'Scan-and-pay mobile checkout with routing across several payment gateways.', stack: 'React Native, Redux, REST APIs' },
-  { name: 'GoldPe', domain: 'Fintech', line: 'Digital gold savings with live price feeds, wallet and withdrawal flows.', stack: 'React Native, real-time APIs' },
-  { name: 'Adhiban Nidhi', domain: 'Fintech', line: 'Loans, NRI investments and chit-fund management on web and mobile.', stack: 'React.js, React Native, Node.js, PostgreSQL' },
-  { name: 'Sixty Plus', domain: 'Healthcare', line: 'Elder-care app matching families with in-home caregivers, with emergency alerts.', stack: 'React Native, push notifications' },
-  { name: 'SurfConnect', domain: 'Sports', line: 'Live beach camera streams with wave and wind forecasts.', stack: 'React Native, streaming, geolocation' },
-  { name: 'Raha Store', domain: 'E-commerce', line: 'Grocery ordering with live inventory, checkout and delivery tracking.', stack: 'React Native, payments, location' },
-  { name: 'Yaadien', domain: 'Social', line: 'Matching, real-time chat and location-based discovery.', stack: 'React Native, WebSockets' },
-  { name: 'Lucky 7 Royale Poker', domain: 'Gaming', line: 'Real-time multiplayer poker with game-state sync and leaderboards.', stack: 'React Native, WebSockets' },
+/*
+ * Personal projects. Add a GitHub or demo link by filling `github` or `demo`;
+ * a card shows only the links that are filled in.
+ */
+export type Project = {
+  name: string;
+  when: string;
+  description: string;
+  tags: string[];
+  github?: string;
+  demo?: string;
+  caseStudy?: string;
+  placeholder?: boolean;
+};
+
+export const projects: Project[] = [
+  {
+    name: 'AI Video Generation & Automation Platform',
+    when: 'Aug 2026 – Oct 2026',
+    description:
+      'An automated pipeline for animated stories and 3D racing videos, from script generation to publishing. Orchestrates Gemini, Qwen3 via Ollama, Sarvam, FLUX.2 Klein and LTX-2.3, with Redis queues, quality checks and human approval.',
+    tags: ['Python', 'FastAPI', 'Node.js', 'TypeScript', 'React', 'Redis', 'PostgreSQL', 'Ollama', 'Gemini', 'FFmpeg', 'Three.js', 'Docker'],
+    caseStudy: '#case-ai-video',
+  },
+  {
+    name: 'DevInterview AI',
+    when: '2026',
+    description:
+      'A self-hosted interview prep platform. A React/Vite frontend and Node.js/Express API with PostgreSQL and Prisma dispatch AI jobs through BullMQ queues to a Python FastAPI worker running Qwen3 and Gemma 3 locally via Ollama.',
+    tags: ['React', 'Vite', 'TypeScript', 'Node.js', 'Express', 'Python', 'FastAPI', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Ollama', 'Docker'],
+  },
+  {
+    name: 'FitLens',
+    when: 'Oct 2026 – present',
+    description:
+      'AI body measurement and size recommendation on mobile. A pipeline for capture, pose detection, validation, segmentation, image processing, measurement and size recommendation using MediaPipe and OpenCV.',
+    tags: ['React Native', 'Vision Camera', 'MediaPipe', 'OpenCV', 'Node.js', 'TypeScript'],
+  },
+  {
+    name: 'Go + Docker + Kubernetes project',
+    when: 'Coming soon',
+    description: 'A Go service, containerized with Docker and deployed on Kubernetes. Details and code will be added here.',
+    tags: ['Go', 'Docker', 'Kubernetes'],
+    placeholder: true,
+  },
 ];
+
+/* Earlier client projects list (section hidden; not on the current resume) */
+export const moreProjects: { name: string; domain: string; line: string; stack: string }[] = [];
 
 export const experience = [
   {
     role: 'Senior Full Stack Engineer',
     company: 'Communiti',
-    where: 'Canada, remote from India',
+    where: 'Sports-management platform · Remote, India',
     when: 'Oct 2025 – present',
     points: [
-      'Lead full-stack development of the Club App and Athlete App, from PostgreSQL data models and Sails.js APIs to React interfaces and release.',
-      'Tune GraphQL and REST APIs and PostgreSQL queries for faster pages and reports.',
-      'Run AWS infrastructure and GitHub Actions pipelines for automated deployments.',
-      'Brought AI-driven automation testing and AI-assisted UI design into the team workflow.',
-      'Lead architecture reviews and mentor junior engineers.',
+      'Lead full-stack engineering delivery within a 10-member team for a platform serving 10K+ users and supporting 10K+ purchases.',
+      'Build backend services in Go, Python and Node.js, and React.js and React Native apps across 4 products: Club, Athlete, Club Coach and Web Checkout.',
+      'Manage AWS infrastructure (EC2, S3, RDS), package services with Docker and run them on Kubernetes, with CI/CD pipelines in GitHub Actions and Jenkins.',
+      'Handle production support and release coordination, and mentor engineers through code and architecture reviews.',
     ],
   },
   {
     role: 'Full Stack Engineer',
     company: 'Communiti',
-    where: 'Canada, remote from India',
+    where: 'Sports-management platform · Remote, India',
     when: 'Oct 2022 – Oct 2025',
     points: [
-      'Built registration, scheduling, booking and order flows for the Club and Athlete apps.',
-      'Developed Sails.js and Node.js services on PostgreSQL for 10K+ daily active users.',
-      'Integrated Stripe payments with role-based access and audit trails.',
-      'Shipped React Native apps to the App Store and Google Play.',
+      'Built registration, scheduling, booking and order flows for Club web, Athlete web and Web Checkout with React.js, Vite and Tailwind CSS.',
+      'Developed backend services in Node.js, Sails.js and Express.js with PostgreSQL.',
+      'Integrated Stripe payments with role-based access control and audit trails, supporting the platform’s 10K+ purchases.',
+      'Shipped React Native apps for iOS and Android through the App Store and Google Play.',
     ],
   },
   {
@@ -193,55 +224,55 @@ export const experience = [
     where: 'Puducherry, India',
     when: 'May 2019 – Oct 2022',
     points: [
-      'Built responsive React web apps and reusable component libraries.',
-      'Improved page-load performance with lazy loading and bundle analysis.',
+      'Delivered 5 client web apps and 2 mobile apps with React.js, Redux and React Native (Expo).',
+      'Built Thangam Capital, an NBFC loan management system, including eNACH e-mandates for automated repayments.',
+      'Built Nurtem, AvailCal and Wardbord, and contributed to Communiti’s Coach, Club and Admin web apps.',
     ],
   },
 ];
 
-/* Core stack strip under the hero: each skill links to where it was used. */
+/* Core skills with where they were used; each links to the proof on the page. */
 export const coreStack: { name: string; proof: string; href: string }[] = [
-  { name: 'React.js', proof: 'Club App, Athlete App and the AI video dashboard', href: '#work-club' },
-  { name: 'React Native', proof: 'iOS and Android apps shipped to the App Store and Google Play', href: '#experience' },
-  { name: 'Expo', proof: 'Mobile builds, push notifications and deep linking', href: '#experience' },
-  { name: 'Node.js', proof: 'Communiti APIs with Sails.js and Express, 10K+ daily users', href: '#work-club' },
-  { name: 'Python', proof: 'FastAPI workers that run the AI video pipeline', href: '#work-video' },
-  { name: 'Tailwind CSS', proof: 'Club and Athlete app interfaces with Vite', href: '#work-athlete' },
-  { name: 'PostgreSQL', proof: 'Relational schemas for Communiti and the Thangam loan system', href: '#work-thangam' },
-  { name: 'AWS deployment', proof: 'EC2, S3 and RDS with GitHub Actions pipelines', href: '#experience' },
+  { name: 'Go (Golang)', proof: 'Backend services and APIs for Communiti products', href: '#experience' },
+  { name: 'React.js', proof: 'Club web, Athlete web and Web Checkout', href: '#work-club' },
+  { name: 'React Native', proof: 'iOS and Android apps in the App Store and Google Play', href: '#work-athlete' },
+  { name: 'Node.js', proof: 'Express.js and Sails.js services on PostgreSQL', href: '#work-club' },
+  { name: 'Python', proof: 'Backend services, and FastAPI AI workers in personal projects', href: '#projects' },
+  { name: 'AWS', proof: 'EC2 virtual machines, S3 and RDS for hosting and production', href: '#experience' },
+  { name: 'Docker & Kubernetes', proof: 'Containerized services deployed and managed on Kubernetes', href: '#experience' },
+  { name: 'CI/CD', proof: 'GitHub Actions and Jenkins for builds, tests and releases', href: '#experience' },
 ];
 
 export const skills: [string, string][] = [
-  ['Frontend', 'React.js, Next.js, Vite, TypeScript, JavaScript, Redux Toolkit, Redux Thunk, Apollo Client, Three.js, Tailwind CSS, HTML, CSS'],
-  ['Mobile', 'React Native, Expo, App Store and Google Play releases, push notifications, deep linking, offline sync'],
-  ['Backend and APIs', 'Node.js, Express.js, Sails.js, Python, FastAPI, Flask, GraphQL, REST, WebSockets, Redis job queues, cron jobs'],
-  ['Databases', 'PostgreSQL, relational data modelling, Firebase, Redis'],
-  ['Cloud and DevOps', 'AWS (EC2, S3, RDS, Lambda), GitHub Actions CI/CD, PM2, Nginx, Docker, Fastlane, FFmpeg, Git'],
-  ['AI and automation', 'Generative AI, LLMs, Ollama, Gemini, FLUX.2, LTX-2.3, prompt engineering, RAG, LangChain, Hugging Face, AI-driven test automation, AI-assisted UI design'],
-  ['Security', 'OAuth 2.0, Passport, JWT, Express sessions in Redis, Firebase Auth, RBAC, audit logging'],
-  ['Payments and messaging', 'Stripe, eNACH, Twilio (SMS), SendGrid (email)'],
-  ['Testing', 'Jest, React Testing Library, Detox, Postman'],
+  ['Languages', 'Go (Golang), Python, JavaScript (ES2022+), TypeScript, SQL'],
+  ['Frontend & Mobile', 'React.js, React Native, Expo, Next.js, Redux, Vite, Tailwind CSS'],
+  ['Backend & APIs', 'Go, Node.js, Express.js, Python, FastAPI, REST APIs, GraphQL, WebSockets, microservices'],
+  ['Cloud', 'AWS (EC2, S3, RDS, Lambda), Virtual Machines, Linux'],
+  ['Containers & DevOps', 'Docker, Kubernetes, GitHub Actions, Jenkins, CI/CD pipelines, deployment automation, monitoring and production support'],
+  ['Databases & Queues', 'PostgreSQL, Redis, Prisma, BullMQ, Firebase, Firestore'],
+  ['AI / LLM', 'Ollama, Gemini, Qwen3, Gemma 3, LLM integration, FastAPI workers'],
 ];
 
 export const certifications = [
   {
     name: 'IBM Generative AI Engineering',
-    kind: 'Professional Certificate, 16 courses',
-    issuer: 'IBM on Coursera',
+    kind: 'Professional Certificate',
+    issuer: 'IBM via Coursera',
     date: 'Aug 2026',
-    covers: 'LLMs and transformers, prompt engineering, fine-tuning, RAG with LangChain, PyTorch and Hugging Face, AI apps with Python and Flask.',
+    covers: '',
     verify: 'https://coursera.org/verify/professional-cert/385TAM6YF000',
   },
   {
     name: 'Generative AI for Mobile App Developers',
-    kind: 'Specialization, 4 courses',
-    issuer: 'IBM and SkillUp on Coursera',
+    kind: 'Specialization',
+    issuer: 'IBM / SkillUp via Coursera',
     date: 'Dec 2025',
-    covers: 'AI in software and mobile app development, prompt engineering and AI-assisted code generation.',
+    covers: '',
     verify: 'https://coursera.org/verify/specialization/QT6QWB2SEZCH',
   },
 ];
 
+/* Extra courses (hidden; not on the current resume). Set show.courses to true to list them. */
 export const courses = [
   { name: 'Data Analysis with Python', issuer: 'IBM on Coursera', date: 'Apr 2026', verify: 'https://coursera.org/verify/UEKX69UF7MCG' },
   { name: 'Python for Data Science, AI & Development', issuer: 'IBM on Coursera', date: 'Apr 2026', verify: 'https://coursera.org/verify/8BOIDZVO37FF' },
@@ -250,13 +281,14 @@ export const courses = [
 ];
 
 /*
- * Visibility switches. The old sections are kept in the code, just hidden.
+ * Visibility switches. Hidden sections stay in the code.
  * Set a value to true to show that section again.
  */
 export const show = {
   testimonials: false,     // client reviews (components/TestimonialsSection.tsx)
   freelancerLink: false,   // freelancer.in profile link in contact and footer
-  moreProjects: true,      // earlier projects list
+  moreProjects: false,     // earlier client projects list
   timezones: false,        // 'Working across time zones' section (site/Remote.tsx)
+  courses: false,          // extra courses under Certifications
 };
 export const freelancerProfile = 'https://www.freelancer.in/u/iyyappanrock0';
