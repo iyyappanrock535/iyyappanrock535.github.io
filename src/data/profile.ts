@@ -28,8 +28,8 @@ export const hero = {
   status: 'Bengaluru, India · Open to new roles',
   pitch:
     '7+ years building production web and mobile platforms with React, React Native, Go, Python, Node.js and AWS.',
-  primary: ['Go (Golang)', 'React.js', 'React Native', 'Node.js'],
-  secondary: ['Python', 'AWS', 'Docker', 'Kubernetes', 'CI/CD', 'PostgreSQL'],
+  primary: ['Go (Golang)', 'React.js', 'React Native', 'Node.js', 'Docker', 'Kubernetes'],
+  secondary: ['Python', 'AWS', 'CI/CD', 'PostgreSQL'],
   facts: [
     ['7+ years', 'production web and mobile'],
     ['10K+ users', 'and 10K+ purchases on the platform'],
